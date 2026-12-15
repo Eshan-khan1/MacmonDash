@@ -12,6 +12,7 @@ enum AppMenu {
     let appItem = NSMenuItem()
     let app = NSMenu(title: "MacmonDash")
     app.addItem(withTitle: "About MacmonDash", action: #selector(AppDelegate.showAbout(_:)), keyEquivalent: "")
+    app.addItem(withTitle: "Settings…", action: #selector(AppDelegate.showSettings(_:)), keyEquivalent: ",")
     app.addItem(withTitle: "Check for Updates…", action: #selector(AppDelegate.checkForUpdates(_:)), keyEquivalent: "")
     app.addItem(.separator())
     let helperInstall = NSMenuItem(title: "Install Fan Helper…", action: #selector(AppDelegate.installHelper(_:)), keyEquivalent: "")

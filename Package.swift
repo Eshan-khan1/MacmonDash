@@ -13,14 +13,22 @@ let package = Package(
     .package(url: "https://github.com/migueldeicaza/SwiftTerm.git", exact: "1.99.1")
   ],
   targets: [
+    .target(
+      name: "MacmonDashCore",
+      path: "Sources/MacmonDashCore"
+    ),
     .executableTarget(
       name: "MacmonDash",
-      dependencies: ["SwiftTerm"],
+      dependencies: ["SwiftTerm", "MacmonDashCore"],
       path: "Sources/MacmonDash",
       resources: [
         .copy("Resources/macmon"),
         .copy("Resources/macmon10")
       ]
+    ),
+    .testTarget(
+      name: "MacmonDashTests",
+      dependencies: ["MacmonDashCore"]
     )
   ]
 )

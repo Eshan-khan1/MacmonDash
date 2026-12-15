@@ -24,6 +24,10 @@ struct LiveMetrics: Equatable {
   var anePower: Double = 0
   var allPower: Double = 0
   var sysPower: Double = 0
+  /// 0…1 from macmon10 `cpu_usage_pct` (already a fraction).
+  var cpuUsage: Double = 0
+  /// 0…1 from macmon10 `gpu_scaled_ratio` (or `gpu_usage[1]`).
+  var gpuUsage: Double = 0
 
   /// Hotter package probe — what the Temp panel and menu bar show.
   var displayTemp: Double {
@@ -187,6 +191,13 @@ final class MetricsPipe {
     m.anePower = dbl(obj["ane_power"])
     m.allPower = dbl(obj["all_power"])
     m.sysPower = dbl(obj["sys_power"])
+    // macmon10 reports these as 0…1 fractions (not 0…100).
+    m.cpuUsage = min(max(dbl(obj["cpu_usage_pct"]), 0), 1)
+    if obj["gpu_scaled_ratio"] != nil {
+      m.gpuUsage = min(max(dbl(obj["gpu_scaled_ratio"]), 0), 1)
+    } else if let arr = obj["gpu_usage"] as? [Any], arr.count >= 2 {
+      m.gpuUsage = min(max(dbl(arr[1]), 0), 1)
+    }
     return m
   }
 

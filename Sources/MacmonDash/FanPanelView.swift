@@ -312,9 +312,14 @@ final class FanColumnView: NSView {
 
   func configure(rpm: Int, maxRpm: Int, manualLevel: Double?) {
     let live = maxRpm > 0 ? min(max(Double(rpm) / Double(maxRpm), 0), 1) : 0
-    // Percent matches the slider when the user is in control. RPM stays the live reading.
-    let pct = Int(((manualLevel ?? live) * 100).rounded())
-    stats.stringValue = "\(rpm)rpm \(pct)%"
+    let livePct = Int((live * 100).rounded())
+    // Always show live RPM + live %; append target % when commanded (manual/auto).
+    if let manualLevel {
+      let tgt = Int((manualLevel * 100).rounded())
+      stats.stringValue = "\(rpm)rpm \(livePct)%→\(tgt)%"
+    } else {
+      stats.stringValue = "\(rpm)rpm \(livePct)%"
+    }
     icon.linked = maxRpm > 0
     icon.rpmFraction = live
     icon.spinning = rpm > 40 || (manualLevel ?? 0) > 0.05

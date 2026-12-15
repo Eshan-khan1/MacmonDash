@@ -246,7 +246,8 @@ final class MetricPanelView: NSView {
   private var titleRight = ""
   private var history: [Double] = []
   private var rawHistory: [Double] = []
-  private let maxPoints = 128
+  /// ~10 minutes at 1 Hz sampling.
+  private let maxPoints = 600
   private var grid: TerminalGrid?
   private var cell = CellRect(col: 0, row: 0, w: 0, h: 0)
 
@@ -270,18 +271,19 @@ final class MetricPanelView: NSView {
   }
 
   func updateTemperature(current: Double, avg: Double, maxT: Double) {
-    let currentF = fahrenheit(fromCelsius: current)
-    let avgF = fahrenheit(fromCelsius: avg)
-    let maxF = fahrenheit(fromCelsius: maxT)
-    title = String(format: " Temp %.1f°F (%.1f, %.1f) ", currentF, avgF, maxF)
-    // 194°F is the old 90°C floor, so the graph doesn't sit at full height.
-    push(currentF, scaleMax: max(maxF, 194))
+    let cur = AppSettings.displayValue(fromCelsius: current)
+    let a = AppSettings.displayValue(fromCelsius: avg)
+    let mx = AppSettings.displayValue(fromCelsius: maxT)
+    let unit = AppSettings.tempUnit == .fahrenheit ? "°F" : "°C"
+    title = String(format: " Temp %.1f%@ (%.1f, %.1f) ", cur, unit, a, mx)
+    // Floor keeps the graph from sitting full-height at idle (90°C / 194°F).
+    push(cur, scaleMax: max(mx, AppSettings.tempGraphFloor))
   }
 
   func updatePower(watts: Double, avg: Double, maxW: Double, batteryC: Double = 0) {
     title = String(format: " Power %.2fW (%.2f, %.2f) ", watts, avg, maxW)
     if batteryC > 1 {
-      titleRight = String(format: " Bat %.1f°F ", fahrenheit(fromCelsius: batteryC))
+      titleRight = " Bat \(AppSettings.formatTemp(batteryC)) "
     } else {
       titleRight = ""
     }
@@ -507,7 +509,7 @@ final class BottomSectionChrome {
       tempMax = max(tempMax, temp)
       tempPanel.updateTemperature(current: temp, avg: tempAvg, maxT: tempMax)
       let corner = lastCornerC > 1 ? lastCornerC : temp
-      let label = String(format: " %.1f°F ", fahrenheit(fromCelsius: corner))
+      let label = " \(AppSettings.formatTemp(corner)) "
       let pad = String(repeating: " ", count: max(0, cpuTempWidth - label.count))
       cpuTempPatch.text = pad + label
     }

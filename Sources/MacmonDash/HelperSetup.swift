@@ -5,7 +5,7 @@ private let log = Logger(subsystem: "com.local.macmondash", category: "Helper")
 
 /// Why we are about to ask for the privileged helper — shapes the dialog text.
 enum HelperReason {
-  case welcome, fans, purge, menu
+  case welcome, fans, menu
 }
 
 enum HelperOutcome {
@@ -121,12 +121,9 @@ final class HelperSetup {
         MacmonDash shows live CPU, GPU, RAM, power and temperature for your Mac. \
         Monitoring needs no special permission.
 
-        Two features need a small helper that runs with administrator rights:
-
-        •  Fan control — the sliders in the CPU box set fan speed through the \
-        System Management Controller (SMC).
-        •  CLEAN — flushing the file cache (macOS “purge”) after stopping idle \
-        background services.
+        Fan control needs a small helper that runs with administrator rights: \
+        the sliders in the CPU box set fan speed through the System Management \
+        Controller (SMC).
 
         You install the helper once; macOS asks for your password. Fans always \
         go back to automatic when MacmonDash quits, and the helper itself \
@@ -149,26 +146,11 @@ final class HelperSetup {
           """
       alert.addButton(withTitle: updating ? "Update Helper…" : "Allow")
       alert.addButton(withTitle: "Cancel")
-    case .purge:
-      alert.messageText = updating ? "Fan helper needs an update" : "Allow MacmonDash to purge the file cache?"
-      alert.informativeText = updating
-        ? "This version of MacmonDash includes a newer helper. macOS will ask for an administrator password to update it."
-        : """
-          CLEAN stops idle background services (never your apps) and then \
-          flushes the file cache with macOS “purge”, which needs administrator \
-          rights. MacmonDash installs a small helper once; macOS will ask for \
-          your password.
-
-          If you skip this, CLEAN still stops background services — it just \
-          won't purge the cache.
-          """
-      alert.addButton(withTitle: updating ? "Update Helper…" : "Allow")
-      alert.addButton(withTitle: updating ? "Cancel" : "Skip")
     case .menu:
       alert.messageText = updating ? "Update the fan helper?" : "Install the fan helper?"
       alert.informativeText = """
         The helper runs with administrator rights so MacmonDash can set fan \
-        speed (SMC) and purge the file cache. macOS will ask for your password.
+        speed through the SMC. macOS will ask for your password.
         """
       alert.addButton(withTitle: updating ? "Update Helper…" : "Install Helper…")
       alert.addButton(withTitle: "Cancel")
@@ -203,13 +185,13 @@ final class HelperSetup {
         switch state {
         case .ready:
           alert.messageText = "Fan helper is installed and running"
-          alert.informativeText = "Fan control and cache purge are available.\n\nHelper: \(FanDaemon.helperPath)\nLaunchDaemon: \(FanDaemon.helperID)"
+          alert.informativeText = "Fan control is available.\n\nHelper: \(FanDaemon.helperPath)\nLaunchDaemon: \(FanDaemon.helperID)"
         case .needsUpdate:
           alert.messageText = "Fan helper is installed but outdated"
           alert.informativeText = "Choose “Update Fan Helper…” from the MacmonDash menu."
         case .notInstalled:
           alert.messageText = "Fan helper is not installed"
-          alert.informativeText = "Monitoring works without it. Fan sliders and cache purge will offer to install it when used."
+          alert.informativeText = "Monitoring works without it. Fan sliders will offer to install the helper when used."
         }
         alert.addButton(withTitle: "OK")
         _ = self.run(alert, in: window)
