@@ -6,8 +6,6 @@ A native Mac window for CPU, GPU, RAM, power, and temperature — plus fan slide
 
 [![Download for Mac](https://img.shields.io/badge/-Download%20for%20Mac-111111?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/Eshan-khan1/MacmonDash/releases/latest/download/MacmonDash.dmg)
 
-![MacmonDash](docs/screenshot.png)
-
 ## Live dashboard
 
 Efficiency and performance cores, GPU, RAM, power, and temps in °F — Clear Dark look, striped history graphs, resizable native window.
@@ -35,8 +33,6 @@ Keyboard in the dashboard: `q` quit · `c` colour · `v` view · `-`/`+` samplin
 ## Trust
 
 Monitoring needs nothing special. Fan control and CLEAN’s cache flush use a small privileged helper — MacmonDash explains and asks before installing it:
-
-![Permission dialog](docs/permission-dialog.png)
 
 | Feature | Why admin |
 |---|---|
