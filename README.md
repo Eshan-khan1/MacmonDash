@@ -4,7 +4,7 @@
 
 A native Mac window for CPU, GPU, RAM, power, and temperature — plus fan sliders and a menu bar that keeps watching when you close the dashboard.
 
-[![Download for Mac](https://img.shields.io/badge/-Download%20for%20Mac-111111?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/Eshan-khan1/MacmonDash/releases/latest/download/MacmonDash.dmg)
+[![Download for Mac](docs/download-badge.svg)](https://github.com/Eshan-khan1/MacmonDash/releases/latest/download/MacmonDash.dmg)
 
 ## Live dashboard
 
