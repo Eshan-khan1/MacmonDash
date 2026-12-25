@@ -296,8 +296,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Real MacmonDash Native App Showcase -->
         <div class="enter-window mt-14 rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
           <div class="p-gutter-sm sm:p-gutter-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
-            <video class="hero-loop w-full h-auto rounded border border-light-outline-variant dark:border-dark-outline-variant" autoplay muted loop playsinline preload="metadata" poster="dashboard.png" aria-label="MacmonDash running, with live CPU and GPU graphs and spinning fans">
-              <source src="macmondash-full-loop.mp4" type="video/mp4">
+            <video class="hero-loop w-full h-auto rounded border border-light-outline-variant dark:border-dark-outline-variant" muted loop playsinline preload="auto" poster="dashboard.png" aria-label="MacmonDash running, with live CPU and GPU graphs and spinning fans">
+              <source src="macmondash-hero.mp4" type="video/mp4">
             </video>
             <img class="hero-still w-full h-auto rounded border border-light-outline-variant dark:border-dark-outline-variant" src="dashboard.png" alt="MacmonDash native macOS window showing E-CPU, P-CPU, per-app RAM and swap usage, GPU utilization, dual pixel-grid fan sliders, temperature, and power draw">
           </div>
@@ -571,7 +571,14 @@ cd MacmonDash
       var heroLoop = document.querySelector('.hero-loop');
       if (heroLoop && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         heroLoop.pause();
-        heroLoop.removeAttribute('autoplay');
+      } else if (heroLoop) {
+        heroLoop.muted = true;
+        var startHeroLoop = function () {
+          var play = heroLoop.play();
+          if (play && play.catch) play.catch(function () {});
+        };
+        if (heroLoop.readyState >= 4) startHeroLoop();
+        else heroLoop.addEventListener('canplaythrough', startHeroLoop, { once: true });
       }
 
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
