@@ -1,11 +1,511 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>MacmonDash</title>
-  </head>
-  <body>
-    <h1>Hello World</h1>
-  </body>
-</html>
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MacmonDash — Live Apple Silicon Monitoring &amp; Fan Control</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="3319a3cdb650618d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'thermal-cool': '#22C55E',
+        'thermal-warm': '#F59E0B',
+        'thermal-hot': '#EF4444',
+        'light-primary': '#196D2F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#76C77E',
+        'light-on-primary-container': '#00531D',
+        'light-secondary': '#785A00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FDC425',
+        'light-on-secondary-container': '#6D5200',
+        'light-tertiary': '#97425B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#F9F9FC',
+        'light-on-background': '#1A1C1E',
+        'light-surface': '#F9F9FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3F6',
+        'light-surface-container': '#EEEEF0',
+        'light-surface-container-high': '#E8E8EB',
+        'light-surface-container-highest': '#E2E2E5',
+        'light-on-surface': '#1A1C1E',
+        'light-on-surface-variant': '#40493F',
+        'light-outline': '#667064',
+        'light-outline-variant': '#BFC9BB',
+        'dark-primary': '#91E397',
+        'dark-on-primary': '#003912',
+        'dark-primary-container': '#76C77E',
+        'dark-on-primary-container': '#00531D',
+        'dark-secondary': '#FFCA45',
+        'dark-on-secondary': '#3F2E00',
+        'dark-secondary-container': '#E4AE00',
+        'dark-on-secondary-container': '#5B4400',
+        'dark-tertiary': '#FFC0CE',
+        'dark-on-tertiary': '#5D132E',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#090B0D',
+        'dark-on-background': '#E2E5E2',
+        'dark-surface': '#090B0D',
+        'dark-surface-container-lowest': '#050608',
+        'dark-surface-container-low': '#101316',
+        'dark-surface-container': '#14181B',
+        'dark-surface-container-high': '#1C2125',
+        'dark-surface-container-highest': '#252B30',
+        'dark-on-surface': '#E2E5E2',
+        'dark-on-surface-variant': '#B8C2B8',
+        'dark-outline': '#828D82',
+        'dark-outline-variant': '#2B332E',
+      },
+      borderRadius: {
+        'sm': '0px',
+        'DEFAULT': '0px',
+        'md': '0px',
+        'lg': '0px',
+        'xl': '0px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '96px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Pixelify Sans"', 'sans-serif'],
+        'headline': ['"Pixelify Sans"', 'sans-serif'],
+        'title': ['"Pixelify Sans"', 'sans-serif'],
+        'body': ['"Geist Mono"', 'sans-serif'],
+        'label': ['"Silkscreen"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    input[type="range"].fan-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 9999px;
+      outline: none;
+    }
+    input[type="range"].fan-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #4CD7F6;
+      border: 2px solid #0B0E12;
+      cursor: pointer;
+    }
+    input[type="range"].fan-slider::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #4CD7F6;
+      border: 2px solid #0B0E12;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-dark-primary selection:text-dark-on-primary">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Site Navigation -->
+    <header class="sticky top-0 z-40 border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg md:px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <a href="#top" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary rounded">
+          <img src="icon.png" alt="MacmonDash app icon" class="w-8 h-8 object-contain" data-stitch-original-src="ab36a255f841720a===../../uploads/screenshot-2026-12-24-at-9-25-07-pm-191f44.png">
+          <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">MacmonDash</span>
+          <!-- COMPONENT: badge-status -->
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span data-design-text-token="label-sm" class="font-mono text-mono-sm">v1.0</span>
+          </span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="#features" class="whitespace-nowrap font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">Features</a>
+          <a href="#architecture" class="whitespace-nowrap font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">Architecture</a>
+          <a href="#trust" class="whitespace-nowrap font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">Trust &amp; Helper</a>
+          <a href="#install" class="whitespace-nowrap font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">Install</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="https://github.com/Eshan-khan1/MacmonDash" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change hover:border-dark-outline">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">code</span>
+            <span>GitHub</span>
+          </a>
+          <!-- COMPONENT: button-primary -->
+          <a href="#install" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-opacity duration-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
+            <span data-design-text-token="label-lg">Download</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Hero Section + Live Interactive macOS Window -->
+      <section class="pt-16 pb-20 md:pt-20 md:pb-section px-gutter-lg md:px-page-margin max-w-[1200px] mx-auto">
+        <div class="flex flex-col items-center text-center gap-gutter-lg max-w-3xl mx-auto">
+          <div class="inline-flex items-center gap-gutter-sm px-3 py-1 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="w-2 h-2 rounded-full bg-thermal-cool" aria-hidden="true"></span>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Apple Silicon · macOS 14+ · Native Swift</span>
+          </div>
+
+          <!-- COMPONENT: typography-display -->
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">Live Apple Silicon monitoring, with direct fan control.</h1>
+
+          <!-- COMPONENT: typography-body -->
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">A native Mac window for CPU, GPU, RAM, power, and temperature — plus dual SMC fan sliders, one-click RAM clean, and a menu bar watcher that keeps running when you close the dashboard.</p>
+
+          <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-xs">
+            <!-- COMPONENT: button-with-icon -->
+            <a href="https://github.com/Eshan-khan1/MacmonDash/releases/latest/download/MacmonDash.dmg" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-opacity duration-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+              <span data-design-text-token="label-lg">Download MacmonDash.dmg</span>
+            </a>
+
+            <!-- COMPONENT: button-secondary -->
+            <a href="https://github.com/Eshan-khan1/MacmonDash" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change hover:border-dark-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
+              <span data-design-text-token="label-lg">View Source on GitHub</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Real MacmonDash Native App Showcase -->
+        <div class="mt-14 rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
+          <div class="p-gutter-sm sm:p-gutter-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+            <img src="dashboard.png" alt="MacmonDash native macOS window showing E-CPU, P-CPU, per-app RAM and swap usage, GPU utilization, dual pixel-grid fan sliders, temperature, and power draw" class="w-full h-auto rounded border border-light-outline-variant dark:border-dark-outline-variant" data-stitch-original-src="c314da99faddd6bc===../../uploads/screenshot-2026-12-24-at-9-18-28-pm-61d068.png">
+          </div>
+          <div class="px-gutter-lg py-3 bg-light-surface-container-low dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-md font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span>Apple M1 Pro (2E+8P+16GPU · 32GB)</span>
+            <div class="flex flex-wrap items-center gap-gutter-lg">
+              <span>E-CPU &amp; P-CPU graphs</span>
+              <span>Per-app RAM &amp; Swap</span>
+              <span>Dual SMC fan sliders</span>
+              <span>Temp &amp; Power °F</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Bento Section -->
+      <section id="features" class="py-20 px-gutter-lg md:px-page-margin max-w-[1200px] mx-auto border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex flex-col gap-gutter-sm mb-12 max-w-2xl">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">Built for Apple Silicon thermals and speed.</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">Everything you need to inspect hardware load, tune cooling curves, and reclaim memory without background bloat.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-stretch">
+          <!-- Wide Card: Live Dashboard -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-wide" data-component-type="card" data-component-variant="elevated" class="md:col-span-12 flex flex-col md:flex-row justify-between gap-gutter-lg p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="flex flex-col gap-gutter-md max-w-xl">
+              <header class="flex flex-col gap-gutter-xs">
+                <p data-design-text-token="label-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">LIVE DASHBOARD</p>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Every core, watt, and degree in one resizable window.</h3>
+              </header>
+              <div>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">Efficiency and performance cores, GPU utilization, live per-app RAM &amp; swap breakdown with a quick HIDE toggle, power draw, and temperatures in °F — rendered in a crisp terminal grid with striped history graphs and pixel-grid fan dials.</p>
+              </div>
+            </div>
+
+            <!-- Keyboard Shortcuts Strip -->
+            <div class="flex flex-col justify-center gap-gutter-sm p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant min-w-[280px]">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">KEYBOARD SHORTCUTS</span>
+              <div class="grid grid-cols-2 gap-gutter-sm font-mono text-mono-sm">
+                <div class="flex items-center gap-gutter-xs"><kbd class="px-1.5 py-0.5 rounded bg-dark-surface-container-high border border-dark-outline-variant text-dark-primary">q</kbd><span class="text-dark-on-surface-variant">Quit</span></div>
+                <div class="flex items-center gap-gutter-xs"><kbd class="px-1.5 py-0.5 rounded bg-dark-surface-container-high border border-dark-outline-variant text-dark-primary">c</kbd><span class="text-dark-on-surface-variant">Colour</span></div>
+                <div class="flex items-center gap-gutter-xs"><kbd class="px-1.5 py-0.5 rounded bg-dark-surface-container-high border border-dark-outline-variant text-dark-primary">v</kbd><span class="text-dark-on-surface-variant">View</span></div>
+                <div class="flex items-center gap-gutter-xs"><kbd class="px-1.5 py-0.5 rounded bg-dark-surface-container-high border border-dark-outline-variant text-dark-primary">m</kbd><span class="text-dark-on-surface-variant">Memory</span></div>
+                <div class="flex items-center gap-gutter-xs"><kbd class="px-1.5 py-0.5 rounded bg-dark-surface-container-high border border-dark-outline-variant text-dark-primary">- / +</kbd><span class="text-dark-on-surface-variant">Sampling</span></div>
+                <div class="flex items-center gap-gutter-xs"><kbd class="px-1.5 py-0.5 rounded bg-dark-surface-container-high border border-dark-outline-variant text-dark-primary">⌘0</kbd><span class="text-dark-on-surface-variant">Fans auto</span></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Left Card: Fan Control -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="md:col-span-6 h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <p data-design-text-token="label-sm" class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary">SMC FAN CONTROL</p>
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Dual sliders &amp; menu bar watcher</h3>
+                </div>
+                <span class="material-symbols-outlined text-headline-md text-light-secondary dark:text-dark-secondary" aria-hidden="true">mode_fan</span>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">Two sliders set fan targets directly through AppleSMC. Heat-aware icons shift green → yellow → red as temps rise. Close the window and the menu bar keeps watching; quit restores automatic.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="inline-flex items-center gap-1.5 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="w-2 h-2 rounded-full bg-thermal-cool"></span>Cool</span>
+              <span class="inline-flex items-center gap-1.5 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="w-2 h-2 rounded-full bg-thermal-warm"></span>Warm</span>
+              <span class="inline-flex items-center gap-1.5 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="w-2 h-2 rounded-full bg-thermal-hot"></span>Hot</span>
+            </div>
+          </article>
+
+          <!-- Right Card: CLEAN -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="md:col-span-6 h-full flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <p data-design-text-token="label-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">ONE-CLICK CLEAN</p>
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Stop idle daemons, never visible apps</h3>
+                </div>
+                <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-dark-primary" aria-hidden="true">memory</span>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">One click stops idle background services (Spotlight indexers, Photos analysis, QuickLook thumbnails) and can flush the file cache via <code class="font-mono text-mono-sm text-dark-primary">/usr/sbin/purge</code>. Launchd restarts services automatically when needed.</p>
+            </div>
+            <div class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Safe by design: CLEAN never quits a visible app.
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Architecture & Trust Section -->
+      <section id="architecture" class="py-20 px-gutter-lg md:px-page-margin max-w-[1200px] mx-auto border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left 5 cols: How It Works -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">Transparent by architecture.</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+              Monitoring needs nothing special. Fan control and cache flushing use a minimal, auditable LaunchDaemon helper that MacmonDash explains before installing.
+            </p>
+
+            <div class="p-gutter-md rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm font-mono text-mono-sm">
+              <div class="text-light-primary dark:text-dark-primary">MacmonDash.app</div>
+              <div class="pl-3 border-l border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-1 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span>SwiftTerm → macmon 0.7.2 (TUI)</span>
+                <span>MetricsPipe → macmon10 pipe (JSON)</span>
+                <span>Overlays → Fans, Temp, Power, CLEAN</span>
+              </div>
+              <div class="py-1 text-light-outline dark:text-dark-outline">↓ unix socket (/var/run/macmondash-fan.sock)</div>
+              <div class="text-light-secondary dark:text-dark-secondary">macmondash-fanhelper (LaunchDaemon)</div>
+              <div class="pl-3 border-l border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-1 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span>Commands: VERSION, PING, SET, AUTO, PURGE</span>
+                <span>RPM clamped 0–20,000 · 30s watchdog → auto</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 7 cols: Trust & Permissions Table -->
+          <div id="trust" class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <!-- COMPONENT: table-standard -->
+            <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+                    <th scope="col" class="px-gutter-lg py-3">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">Feature</span>
+                    </th>
+                    <th scope="col" class="px-gutter-lg py-3">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase tracking-wider">Why admin</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                  <tr>
+                    <td class="px-gutter-lg py-4 align-top">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Fan sliders</span>
+                    </td>
+                    <td class="px-gutter-lg py-4">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Fan targets are written to the SMC (<code class="font-mono text-mono-sm text-dark-primary">F0Tg</code>, <code class="font-mono text-mono-sm text-dark-primary">F0Md</code>), which only root may do.</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-lg py-4 align-top">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">CLEAN → cache flush</span>
+                    </td>
+                    <td class="px-gutter-lg py-4">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"><code class="font-mono text-mono-sm text-dark-primary">/usr/sbin/purge</code> is root-only. Stopping background services does not need the helper.</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-lg py-4 align-top">
+                      <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Privacy &amp; telemetry</span>
+                    </td>
+                    <td class="px-gutter-lg py-4">
+                      <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Temps, fan RPM, and power stay on your Mac. No accounts, no analytics.</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="p-gutter-md rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Remove helper anytime from the app menu or CLI:</span>
+              <code class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">MacmonDash --uninstall-fan-helper</code>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Install & Build from Source Section -->
+      <section id="install" class="py-20 px-gutter-lg md:px-page-margin max-w-[1200px] mx-auto border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex flex-col gap-gutter-sm mb-12 max-w-2xl">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">Get MacmonDash</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Requires Apple Silicon and macOS 14 Sonoma or later.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Download DMG Card -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-lg p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Download Release (.dmg / .zip)</h3>
+                <p data-design-text-token="label-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">OPEN SOURCE · UNNOTARIZED</p>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Drag MacmonDash into Applications. On first launch, approve in System Settings → Privacy &amp; Security → Open Anyway, or clear quarantine from Terminal:
+              </p>
+              <div class="p-3 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+                <code id="cmd-xattr" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface overflow-x-auto">xattr -dr com.apple.quarantine /Applications/MacmonDash.app</code>
+                <!-- COMPONENT: button-icon -->
+                <button data-copy-target="cmd-xattr" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Copy quarantine command" class="shrink-0 inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-dark-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">content_copy</span>
+                </button>
+              </div>
+            </div>
+            <footer class="flex flex-wrap items-center gap-gutter-md">
+              <a href="https://github.com/Eshan-khan1/MacmonDash/releases/latest/download/MacmonDash.dmg" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+                <span data-design-text-token="label-lg">Download MacmonDash.dmg</span>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Build from Source Card -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full flex flex-col justify-between gap-gutter-lg p-gutter-lg rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Build from Source</h3>
+                <p data-design-text-token="label-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">XCODE 26 · SWIFT 6.2+</p>
+              </header>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Clone the repository and run the packaging script to build <code class="font-mono text-mono-sm text-dark-primary">MacmonDash.app</code> directly into <code class="font-mono text-mono-sm text-dark-primary">/Applications</code>:
+              </p>
+              <div class="p-3 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex items-start justify-between gap-gutter-sm">
+                <pre id="cmd-build" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface overflow-x-auto">git clone https://github.com/Eshan-khan1/MacmonDash.git
+cd MacmonDash
+./Scripts/package-app.sh</pre>
+                <button data-copy-target="cmd-build" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Copy build commands" class="shrink-0 inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-dark-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">content_copy</span>
+                </button>
+              </div>
+            </div>
+            <footer class="flex flex-wrap items-center gap-gutter-md">
+              <a href="https://github.com/Eshan-khan1/MacmonDash" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg hover:border-dark-outline transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Browse Repository</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg md:px-page-margin py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <img src="icon.png" alt="MacmonDash app icon" class="w-6 h-6 object-contain" data-stitch-original-src="ab36a255f841720a===../../uploads/screenshot-2026-12-24-at-9-25-07-pm-191f44.png">
+            <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface">MacmonDash</span>
+          </div>
+          <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">MIT License · Built on macmon by vladkens &amp; SwiftTerm by Miguel de Icaza.</span>
+        </div>
+        <div class="flex items-center gap-gutter-lg font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <a href="https://github.com/Eshan-khan1/MacmonDash" target="_blank" rel="noopener noreferrer" class="hover:text-dark-primary transition-colors duration-state-change">GitHub</a>
+          <a href="https://github.com/Eshan-khan1/MacmonDash/releases" target="_blank" rel="noopener noreferrer" class="hover:text-dark-primary transition-colors duration-state-change">Releases</a>
+          <a href="https://github.com/Eshan-khan1/MacmonDash/blob/main/CHECKLIST.md" target="_blank" rel="noopener noreferrer" class="hover:text-dark-primary transition-colors duration-state-change">Checklist</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('[data-copy-target]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = document.getElementById(btn.getAttribute('data-copy-target'));
+          if (!target) return;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(target.textContent.trim()).catch(function () {});
+          }
+          const icon = btn.querySelector('.material-symbols-outlined');
+          if (icon) {
+            icon.textContent = 'check';
+            setTimeout(function () { icon.textContent = 'content_copy'; }, 1400);
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
