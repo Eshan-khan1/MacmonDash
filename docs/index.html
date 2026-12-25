@@ -296,9 +296,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Real MacmonDash Native App Showcase -->
         <div class="enter-window mt-14 rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
           <div class="p-gutter-sm sm:p-gutter-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
-            <video class="hero-loop w-full h-auto rounded border border-light-outline-variant dark:border-dark-outline-variant" width="1840" height="1216" muted loop playsinline preload="auto" poster="dashboard-hero.png" aria-label="MacmonDash running, with live CPU and GPU graphs and spinning fans">
-              <source src="macmondash-hero.mp4" type="video/mp4">
-            </video>
+            <video class="hero-loop w-full h-auto rounded border border-light-outline-variant dark:border-dark-outline-variant" width="1840" height="1216" muted loop playsinline preload="none" poster="dashboard-hero.png" aria-label="MacmonDash running, with live CPU and GPU graphs and spinning fans"></video>
             <img class="hero-still w-full h-auto rounded border border-light-outline-variant dark:border-dark-outline-variant" src="dashboard.png" alt="MacmonDash native macOS window showing E-CPU, P-CPU, per-app RAM and swap usage, GPU utilization, dual pixel-grid fan sliders, temperature, and power draw">
           </div>
           <div class="px-gutter-lg py-3 bg-light-surface-container-low dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-md font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
@@ -578,10 +576,19 @@ cd MacmonDash
           var play = heroLoop.play();
           if (play && play.catch) play.catch(function () {});
         };
-        heroLoop.addEventListener('canplay', startHeroLoop);
-        heroLoop.addEventListener('waiting', startHeroLoop);
+        fetch('macmondash-hero.mp4').then(function (res) {
+          if (!res.ok) throw new Error('video');
+          return res.blob();
+        }).then(function (blob) {
+          heroLoop.src = URL.createObjectURL(blob);
+          heroLoop.addEventListener('canplay', startHeroLoop, { once: true });
+          heroLoop.load();
+        }).catch(function () {
+          heroLoop.src = 'macmondash-hero.mp4';
+          heroLoop.addEventListener('canplay', startHeroLoop, { once: true });
+          heroLoop.load();
+        });
         document.addEventListener('visibilitychange', startHeroLoop);
-        if (heroLoop.readyState >= 3) startHeroLoop();
       }
 
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
