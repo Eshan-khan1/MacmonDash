@@ -165,6 +165,63 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       border: 2px solid #0B0E12;
       cursor: pointer;
     }
+    :root {
+      --motion-ease: cubic-bezier(0.2, 0, 0, 1);
+      --motion-press: 120ms;
+    }
+    a.pressable, button.pressable {
+      transition-property: transform, opacity, border-color, color;
+      transition-duration: var(--motion-press);
+      transition-timing-function: ease-out;
+    }
+    a.pressable:active, button.pressable:active {
+      transform: scale(0.97);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .enter-fade { animation: fade-in 280ms var(--motion-ease) both; }
+      .enter-lead { animation: rise-lead 480ms var(--motion-ease) 40ms both; }
+      .enter-support { animation: rise-support 400ms var(--motion-ease) 140ms both; }
+      .enter-actions { animation: rise-actions 360ms var(--motion-ease) 220ms both; }
+      .enter-window { animation: rise-window 480ms var(--motion-ease) 320ms both; }
+      .live-dot { animation: live-pulse 1.8s ease-in-out infinite; }
+      .motion-ok .reveal {
+        opacity: 0;
+        transform: translateY(14px);
+        transition: opacity 420ms var(--motion-ease), transform 420ms var(--motion-ease);
+      }
+      .motion-ok .reveal.is-in {
+        opacity: 1;
+        transform: none;
+      }
+    }
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes rise-lead {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes rise-support {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes rise-actions {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes rise-window {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: none; }
+    }
+    @keyframes live-pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      a.pressable:active, button.pressable:active { transform: none; }
+    }
   </style>
 </head>
 <body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-dark-primary selection:text-dark-on-primary">
@@ -196,7 +253,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span>GitHub</span>
           </a>
           <!-- COMPONENT: button-primary -->
-          <a href="#install" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-opacity duration-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
+          <a href="#install" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="pressable inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
             <span data-design-text-token="label-lg">Download</span>
           </a>
         </div>
@@ -208,33 +265,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Hero Section + Live Interactive macOS Window -->
       <section class="pt-16 pb-20 md:pt-20 md:pb-section px-gutter-lg md:px-page-margin max-w-[1200px] mx-auto">
         <div class="flex flex-col items-center text-center gap-gutter-lg max-w-3xl mx-auto">
-          <div class="inline-flex items-center gap-gutter-sm px-3 py-1 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
-            <span class="w-2 h-2 rounded-full bg-thermal-cool" aria-hidden="true"></span>
+          <div class="enter-fade inline-flex items-center gap-gutter-sm px-3 py-1 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="live-dot w-2 h-2 rounded-full bg-thermal-cool" aria-hidden="true"></span>
             <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Apple Silicon · macOS 14+ · Native Swift</span>
           </div>
 
           <!-- COMPONENT: typography-display -->
-          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">Live Apple Silicon monitoring, with direct fan control.</h1>
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="enter-lead font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">Live Apple Silicon monitoring, with direct fan control.</h1>
 
           <!-- COMPONENT: typography-body -->
-          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">A native Mac window for CPU, GPU, RAM, power, and temperature — plus dual SMC fan sliders, one-click RAM clean, and a menu bar watcher that keeps running when you close the dashboard.</p>
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="enter-support font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">A native Mac window for CPU, GPU, RAM, power, and temperature — plus dual SMC fan sliders, one-click RAM clean, and a menu bar watcher that keeps running when you close the dashboard.</p>
 
-          <div class="flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-xs">
+          <div class="enter-actions flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-xs">
             <!-- COMPONENT: button-with-icon -->
-            <a href="https://github.com/Eshan-khan1/MacmonDash/releases/latest/download/MacmonDash.dmg" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-opacity duration-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
+            <a href="https://github.com/Eshan-khan1/MacmonDash/releases/latest/download/MacmonDash.dmg" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="pressable inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
               <span data-design-text-token="label-lg">Download MacmonDash.dmg</span>
             </a>
 
             <!-- COMPONENT: button-secondary -->
-            <a href="https://github.com/Eshan-khan1/MacmonDash" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change hover:border-dark-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
+            <a href="https://github.com/Eshan-khan1/MacmonDash" target="_blank" rel="noopener noreferrer" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="pressable inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg hover:border-dark-outline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dark-primary">
               <span data-design-text-token="label-lg">View Source on GitHub</span>
             </a>
           </div>
         </div>
 
         <!-- Real MacmonDash Native App Showcase -->
-        <div class="mt-14 rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
+        <div class="enter-window mt-14 rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
           <div class="p-gutter-sm sm:p-gutter-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
             <img src="dashboard.png" alt="MacmonDash native macOS window showing E-CPU, P-CPU, per-app RAM and swap usage, GPU utilization, dual pixel-grid fan sliders, temperature, and power draw" class="w-full h-auto rounded border border-light-outline-variant dark:border-dark-outline-variant" data-stitch-original-src="c314da99faddd6bc===../../uploads/screenshot-2026-12-24-at-9-18-28-pm-61d068.png">
           </div>
@@ -251,7 +308,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- Features Bento Section -->
-      <section id="features" class="py-20 px-gutter-lg md:px-page-margin max-w-[1200px] mx-auto border-t border-light-outline-variant dark:border-dark-outline-variant">
+      <section id="features" class="reveal py-20 px-gutter-lg md:px-page-margin max-w-[1200px] mx-auto border-t border-light-outline-variant dark:border-dark-outline-variant">
         <div class="flex flex-col gap-gutter-sm mb-12 max-w-2xl">
           <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">Built for Apple Silicon thermals and speed.</h2>
           <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">Everything you need to inspect hardware load, tune cooling curves, and reclaim memory without background bloat.</p>
@@ -324,7 +381,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- Architecture & Trust Section -->
-      <section id="architecture" class="py-20 px-gutter-lg md:px-page-margin max-w-[1200px] mx-auto border-t border-light-outline-variant dark:border-dark-outline-variant">
+      <section id="architecture" class="reveal py-20 px-gutter-lg md:px-page-margin max-w-[1200px] mx-auto border-t border-light-outline-variant dark:border-dark-outline-variant">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
 
           <!-- Left 5 cols: How It Works -->
@@ -404,7 +461,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- Install & Build from Source Section -->
-      <section id="install" class="py-20 px-gutter-lg md:px-page-margin max-w-[1200px] mx-auto border-t border-light-outline-variant dark:border-dark-outline-variant">
+      <section id="install" class="reveal py-20 px-gutter-lg md:px-page-margin max-w-[1200px] mx-auto border-t border-light-outline-variant dark:border-dark-outline-variant">
         <div class="flex flex-col gap-gutter-sm mb-12 max-w-2xl">
           <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">Get MacmonDash</h2>
           <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Requires Apple Silicon and macOS 14 Sonoma or later.</p>
@@ -425,13 +482,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="p-3 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
                 <code id="cmd-xattr" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface overflow-x-auto">xattr -dr com.apple.quarantine /Applications/MacmonDash.app</code>
                 <!-- COMPONENT: button-icon -->
-                <button data-copy-target="cmd-xattr" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Copy quarantine command" class="shrink-0 inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-dark-primary transition-colors duration-state-change">
+                <button data-copy-target="cmd-xattr" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Copy quarantine command" class="pressable shrink-0 inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-dark-primary">
                   <span class="material-symbols-outlined text-label-lg" aria-hidden="true">content_copy</span>
                 </button>
               </div>
             </div>
             <footer class="flex flex-wrap items-center gap-gutter-md">
-              <a href="https://github.com/Eshan-khan1/MacmonDash/releases/latest/download/MacmonDash.dmg" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+              <a href="https://github.com/Eshan-khan1/MacmonDash/releases/latest/download/MacmonDash.dmg" class="pressable inline-flex items-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg hover:opacity-90">
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
                 <span data-design-text-token="label-lg">Download MacmonDash.dmg</span>
               </a>
@@ -452,13 +509,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <pre id="cmd-build" class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface overflow-x-auto">git clone https://github.com/Eshan-khan1/MacmonDash.git
 cd MacmonDash
 ./Scripts/package-app.sh</pre>
-                <button data-copy-target="cmd-build" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Copy build commands" class="shrink-0 inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-dark-primary transition-colors duration-state-change">
+                <button data-copy-target="cmd-build" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Copy build commands" class="pressable shrink-0 inline-flex items-center justify-center w-8 h-8 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-dark-primary">
                   <span class="material-symbols-outlined text-label-lg" aria-hidden="true">content_copy</span>
                 </button>
               </div>
             </div>
             <footer class="flex flex-wrap items-center gap-gutter-md">
-              <a href="https://github.com/Eshan-khan1/MacmonDash" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg hover:border-dark-outline transition-colors duration-state-change">
+              <a href="https://github.com/Eshan-khan1/MacmonDash" target="_blank" rel="noopener noreferrer" class="pressable inline-flex items-center gap-gutter-sm px-gutter-lg py-2.5 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg hover:border-dark-outline">
                 <span data-design-text-token="label-lg">Browse Repository</span>
               </a>
             </footer>
@@ -504,6 +561,20 @@ cd MacmonDash
           }
         });
       });
+
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('motion-ok');
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('is-in');
+            observer.unobserve(entry.target);
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+        document.querySelectorAll('.reveal').forEach(function (section) {
+          observer.observe(section);
+        });
+      }
     })();
   </script>
 
