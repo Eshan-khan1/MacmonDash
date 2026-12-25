@@ -218,9 +218,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.4; transform: scale(0.85); }
     }
+    .hero-still { display: none; }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       a.pressable:active, button.pressable:active { transform: none; }
+      .hero-loop { display: none; }
+      .hero-still { display: block; }
     }
   </style>
 </head>
@@ -293,7 +296,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- Real MacmonDash Native App Showcase -->
         <div class="enter-window mt-14 rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant overflow-hidden">
           <div class="p-gutter-sm sm:p-gutter-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
-            <img src="dashboard.png" alt="MacmonDash native macOS window showing E-CPU, P-CPU, per-app RAM and swap usage, GPU utilization, dual pixel-grid fan sliders, temperature, and power draw" class="w-full h-auto rounded border border-light-outline-variant dark:border-dark-outline-variant" data-stitch-original-src="c314da99faddd6bc===../../uploads/screenshot-2026-12-24-at-9-18-28-pm-61d068.png">
+            <video class="hero-loop w-full h-auto rounded border border-light-outline-variant dark:border-dark-outline-variant" autoplay muted loop playsinline preload="metadata" poster="dashboard.png" aria-label="MacmonDash running, with live CPU and GPU graphs and spinning fans">
+              <source src="macmondash-full-loop.mp4" type="video/mp4">
+            </video>
+            <img class="hero-still w-full h-auto rounded border border-light-outline-variant dark:border-dark-outline-variant" src="dashboard.png" alt="MacmonDash native macOS window showing E-CPU, P-CPU, per-app RAM and swap usage, GPU utilization, dual pixel-grid fan sliders, temperature, and power draw">
           </div>
           <div class="px-gutter-lg py-3 bg-light-surface-container-low dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-md font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
             <span>Apple M1 Pro (2E+8P+16GPU · 32GB)</span>
@@ -561,6 +567,12 @@ cd MacmonDash
           }
         });
       });
+
+      var heroLoop = document.querySelector('.hero-loop');
+      if (heroLoop && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        heroLoop.pause();
+        heroLoop.removeAttribute('autoplay');
+      }
 
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
         document.documentElement.classList.add('motion-ok');
