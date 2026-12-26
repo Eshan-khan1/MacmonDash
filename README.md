@@ -4,7 +4,7 @@
 
 A native Mac window for CPU, GPU, RAM, power, and temperature — plus fan sliders and a menu bar that keeps watching when you close the dashboard.
 
-[![Download for Mac](https://img.shields.io/badge/-Download%20for%20Mac-111111?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/Eshan-khan1/MacmonDash/releases/latest/download/MacmonDash.dmg)
+[![Download for Mac](https://img.shields.io/badge/-Download%20for%20Mac-111111?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/Eshan-khan1/Pekafan/releases/latest/download/Pekafan.dmg)
 
 ## Live dashboard
 
@@ -22,11 +22,11 @@ One click stops idle background services (Spotlight indexers, Photos analysis, Q
 
 **Apple Silicon · macOS 14 or later**
 
-1. [Download MacmonDash.dmg](https://github.com/Eshan-khan1/MacmonDash/releases/latest/download/MacmonDash.dmg) (or [MacmonDash.zip](https://github.com/Eshan-khan1/MacmonDash/releases/latest/download/MacmonDash.zip)).
-2. Open the disk image and drag **MacmonDash** into **Applications**.
-3. First launch: macOS may show **“MacmonDash” Not Opened** (the app is open source and not notarized yet). Click **Done**, then open **System Settings → Privacy & Security**, scroll to the message about MacmonDash, and click **Open Anyway**. Confirm **Open**. After that, it launches normally.
+1. [Download Pekafan.dmg](https://github.com/Eshan-khan1/Pekafan/releases/latest/download/Pekafan.dmg) (or [Pekafan.zip](https://github.com/Eshan-khan1/Pekafan/releases/latest/download/Pekafan.zip)).
+2. Open the disk image and drag **Pekafan** into **Applications**.
+3. First launch: macOS may show **“Pekafan” Not Opened** (the app is open source and not notarized yet). Click **Done**, then open **System Settings → Privacy & Security**, scroll to the message about Pekafan, and click **Open Anyway**. Confirm **Open**. After that, it launches normally.
 
-   Or from Terminal: `xattr -dr com.apple.quarantine /Applications/MacmonDash.app`
+   Or from Terminal: `xattr -dr com.apple.quarantine /Applications/Pekafan.app`
 
 Keyboard in the dashboard: `q` quit · `c` colour · `v` view · `-`/`+` sampling · `⌘0` all fans automatic.
 
